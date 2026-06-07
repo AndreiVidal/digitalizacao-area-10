@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digitalização</title>
+    <link rel="stylesheet" href="./src/css/style.css" />
+  </head>
+  <body>
+    <h2 class="sr-only">
+      Digitalização Área 10 Panvel — placar de campeonato da equipe
+    </h2>
+
+    <div class="app" id="app" style="position: relative">
+      <!-- SETUP -->
+      <div class="setup" id="sv">
+        <div class="setup-hero">
+          <div class="hero-brand">Panvel Farmácias</div>
+          <div class="hero-title">Digitalização<br />Área 10</div>
+          <div class="hero-sub">Configurar sua filial</div>
+        </div>
+        <div class="setup-form">
+          <div class="fg">
+            <label class="flbl">Nome da Filial</label
+            ><input class="fin" id="s-fil" placeholder="Ex: Filial 000" />
+          </div>
+          <div class="fg">
+            <label class="flbl">Meta de digitalizações</label
+            ><input
+              class="fin"
+              id="s-met"
+              type="number"
+              placeholder="Ex: 100"
+              min="1"
+            />
+          </div>
+          <div class="fg">
+            <label class="flbl">O que o vencedor ganha</label
+            ><input class="fin" id="s-pre" placeholder="Ex: Um BomBom" />
+          </div>
+          <div class="fg">
+            <label class="flbl">Gatilho para ganhar</label
+            ><input
+              class="fin"
+              id="s-gat"
+              placeholder="Ex: Atingir 50 digitalizações"
+            />
+          </div>
+          <button class="btn-enter" onclick="salvar()">
+            ENTRAR NA DISPUTA
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div
+        id="mv"
+        class="hidden"
+        style="flex-direction: column; min-height: 100vh"
+      >
+        <div class="hdr">
+          <div class="hdr-left">
+            <div class="hdr-titles">
+              <div class="hdr-t1">DIGITALIZAÇÃO ÁREA 10</div>
+              <div class="hdr-t2" id="hf">—</div>
+            </div>
+          </div>
+          <div class="hdr-right">
+            <div class="live-dot">
+              <div class="dot"></div>
+              AO VIVO
+            </div>
+          </div>
+        </div>
+        <div class="stripe"></div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-n" id="sb-t">0</div>
+            <div class="stat-l">Digitalizações</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n" id="sb-p">0</div>
+            <div class="stat-l">Participantes</div>
+          </div>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-head">
+            <span class="prog-lbl">Progresso da meta</span>
+            <span class="prog-pct" id="pp">0%</span>
+          </div>
+          <div class="pbar-bg">
+            <div class="pbar-fill" id="pf" style="width: 0%"></div>
+          </div>
+          <div class="prog-foot">
+            <span id="pa">0 realizadas</span><span id="pm">Meta: 0</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab on" onclick="go('home', this)">
+            <i class="ti ti-home" aria-hidden="true"></i>Início
+          </button>
+          <button class="tab" onclick="go('ranking', this)">
+            <i class="ti ti-trophy" aria-hidden="true"></i>Ranking
+          </button>
+          <button class="tab" onclick="go('reg', this)">
+            <i class="ti ti-user-plus" aria-hidden="true"></i>Escalar
+          </button>
+          <button class="tab" onclick="go('premio', this)">
+            <i class="ti ti-award" aria-hidden="true"></i>Prêmio
+          </button>
+        </div>
+
+        <!-- INÍCIO -->
+        <div class="cnt" id="t-home">
+          <div
+            id="home-list"
+            style="display: flex; flex-direction: column; gap: 6px"
+          ></div>
+        </div>
+
+        <!-- RANKING -->
+        <div class="cnt hidden" id="t-ranking">
+          <div id="podium-wrap"></div>
+          <div class="rank-list" id="rank-rest"></div>
+        </div>
+
+        <!-- ESCALAR PARTICIPANTE -->
+        <div class="cnt hidden" id="t-reg">
+          <div class="fblock">
+            <div class="fblock-title">
+              <i class="ti ti-user-plus" aria-hidden="true"></i>Novo
+              Participante
+            </div>
+            <div class="fg">
+              <label class="flbl">Nome completo</label>
+              <input class="fin" id="pn" placeholder="Nome" />
+            </div>
+            <div class="fg">
+              <label class="flbl">Cargo</label>
+              <select class="fsel" id="pc">
+                <option value="">Selecione o cargo</option>
+                <option>Consultor de Beleza</option>
+                <option>Consultor de Atendimento</option>
+                <option>Subgerente</option>
+                <option>Farmacêutico</option>
+                <option>Atendente de Filial</option>
+              </select>
+            </div>
+            <button
+              class="btn-enter"
+              onclick="addP()"
+              style="font-size: 17px; padding: 11px"
+            >
+              ESCALAR
+            </button>
+          </div>
+        </div>
+
+        <!-- PRÊMIO -->
+        <div class="cnt hidden" id="t-premio">
+          <div class="premio-hero-grande" id="pr-rows"></div>
+          <div class="panvel-tagline">
+            <div class="ptag1">Todo o cuidado ao cuidar</div>
+            <div class="ptag2">
+              Você faz parte do time Panvel.<br />Bora digitalizar juntos!
+            </div>
+          </div>
+          <button
+            class="btn-reset"
+            onclick="
+              if (confirm('Resetar todos os dados desta filial?')) {
+                localStorage.removeItem('dag10');
+                location.reload();
+              }
+            "
+          >
+            Resetar filial
+          </button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+    <script src="./src/js/script.js" defer></script>
+  </body>
+</html>
